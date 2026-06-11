@@ -1,0 +1,28 @@
+@import "highlight.js/styles/github-dark.css";
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+.hljs {
+  background: transparent;
+}
+
+html,
+body {
+  overscroll-behavior: none;
+  overflow: hidden;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  color-scheme: dark;
+}
+
+@keyframes text-shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}

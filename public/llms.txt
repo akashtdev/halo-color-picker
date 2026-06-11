@@ -1,0 +1,100 @@
+# Halo Color Picker - AI Context & Setup Guide
+
+## Project Overview
+Halo Color Picker is a highly interactive, animated radial color picker for React. It focuses on beautiful micro-interactions, smooth spring-based animations, and geometric layouts to provide a delightful user experience. 
+
+> **Extracted from [stele.so](https://stele.so)**  
+> I couldn't find a color picker with the exact radial physics and premium feel I needed for my spatial UI canvas. So, I reverse-engineered the best one I'd ever seen and open-sourced it for the community.
+
+- **Framework**: React (Supports all versions `>=16.8.0`)
+- **Language**: TypeScript
+- **Interactions**: Optimized for both mouse-driven magnification and fluid mobile touch screens.
+- **Styling**: Tailwind CSS (v4)
+- **Package Manager**: Bun (preferred) or npm
+
+## Quick Integration Guide
+
+```tsx
+import { useState } from 'react';
+import { HaloColorPicker, type HaloColor } from 'halo-color-picker';
+import 'halo-color-picker/styles.css';
+
+export default function MyComponent() {
+  const [color, setColor] = useState<HaloColor>();
+
+  return (
+    <div className="flex items-center justify-center p-12">
+      <HaloColorPicker
+        defaultValue="#3b82f6"
+        onChange={setColor}
+        magnify="focus" // 'focus', 'dock', or false
+        trigger="click" // 'click' or 'hover'
+        closeOnSelect={true}
+      />
+    </div>
+  );
+}
+```
+
+## API Reference
+
+### Component Props
+
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| **`value`** | `ColorInput` | — | The controlled color value. |
+| **`defaultValue`** | `ColorInput` | `'#3b82f6'` | The initial color when uncontrolled. |
+| **`swatches`** | `ColorInput[]` | *(Default Wheel)* | Array of colors to display in the radial disc. Accepts hex, rgb, hsl, or objects like `{ h: 140, s: 70, l: 50 }`. |
+| **`onChange`** | `(color: HaloColor) => void` | — | Callback fired when a color is selected. |
+| **`open`** | `boolean` | — | Controlled visibility state of the disc. |
+| **`defaultOpen`** | `boolean` | `false` | Initial visibility state when uncontrolled. |
+| **`onOpenChange`** | `(open: boolean) => void`| — | Callback fired when the disc opens or closes. |
+| **`trigger`** | `'click' \| 'hover'` | `'click'` | Interaction required to open the disc. |
+| **`closeOnSelect`**| `boolean` | `true` | Automatically collapse the disc after selection. |
+| **`disabled`** | `boolean` | `false` | Disables interaction and dims the trigger. |
+| **`coreSize`** | `number` | `36` | Diameter of the center trigger button (in px). |
+| **`swatchSize`** | `number` | `30` | Diameter of each individual swatch (in px). |
+| **`duration`** | `number` | `260` | Animation duration for opening/closing (in ms). |
+| **`glow`** | `boolean` | `true` | Enables a soft colored glow under the hovered swatch. |
+| **`magnify`** | `'none' \| 'focus' \| 'dock'` | `'focus'` | Hover effect style. `'focus'` enlarges the single hovered swatch, `'dock'` swells the surrounding area (like macOS dock), `'none'` disables it. |
+| **`placement`** | `'top' \| 'bottom' \| 'auto'` | `'auto'` | Origin point where the disc expands relative to the trigger. |
+| **`morph`** | `boolean` | `false` | Expands the trigger *into* the disc center. |
+| **`liftOnHover`** | `boolean` | `false` | Brings the hovered swatch to the top layer. |
+| **`portal`** | `boolean` | `true` | Renders the popover in a React Portal (`document.body`) so it's never cut off by parent containers. |
+| **`gap`** | `number` | `0` | Spacing between swatches. `0` allows slight overlap. |
+| **`label`** | `string` | `'Choose a color'`| ARIA label for screen readers. |
+| **`className`** | `string` | — | Extra CSS class applied to the root element. |
+| **`style`** | `CSSProperties` | — | Inline style applied to the root element. |
+
+### The `HaloColor` Object
+
+When a selection is made, the `onChange` callback provides a comprehensive `HaloColor` object, giving you the exact format you need instantly without external converters.
+
+```typescript
+interface HaloColor {
+  hex: string;   // e.g. "#3b82f6"
+  rgb: string;   // e.g. "rgb(59, 130, 246)"
+  rgba: string;  // e.g. "rgba(59, 130, 246, 1)"
+  hsl: string;   // e.g. "hsl(217, 91%, 60%)"
+  hsla: string;  // e.g. "hsla(217, 91%, 60%, 1)"
+  r: number; g: number; b: number; a: number; // Channels (a is 0-1)
+  h: number; s: number; l: number;
+}
+```
+
+## Setup & Development Workflow
+- **Install**: `bun install`
+- **Start Local Server (Demo)**: `bun run dev`
+- **Build Library**: `bun run build` (outputs to `dist/` in ESM and CJS formats).
+- **Build Demo**: `bun run build:demo` (outputs to `dist-demo/` for GitHub Pages).
+- **Type Checking & Linting**: `bun run typecheck`, `bun run lint`
+
+## Technical Details
+- **Portals**: The color disc is rendered at the root of `document.body` using a React Portal.
+- **Physics**: Opening and closing animations use custom spring physics hooks.
+- **Dependencies**: The core library has **zero dependencies** outside of `react` and `react-dom`.
+
+## Links
+- **Demo Website**: https://akashtdev.github.io/halo-color-picker/
+- **NPM Package**: https://www.npmjs.com/package/halo-color-picker
+- **GitHub Repository**: https://github.com/akashtdev/halo-color-picker
