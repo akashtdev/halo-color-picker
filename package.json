@@ -1,6 +1,6 @@
 {
   "name": "halo-color-picker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A tiny, animated radial color picker for React. Swatches bloom outward from a single core in a halo of color.",
   "keywords": [
     "react",

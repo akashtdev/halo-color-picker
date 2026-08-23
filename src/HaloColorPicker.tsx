@@ -95,7 +95,10 @@ const HaloCell = memo(
             zIndex: cell.z,
           } as StyleVars
         }
-        onClick={() => onPick(colorInput)}
+        onPointerUp={() => onPick(colorInput)}
+        onClick={(event) => {
+          if (event.detail === 0) onPick(colorInput);
+        }}
       />
     );
   },
@@ -333,12 +336,6 @@ export function HaloColorPicker({
     buttons[next]?.focus();
   };
 
-  const onWheelPointerUp = useCallback(() => {
-    if (previewIndex !== null && swatches[previewIndex] !== undefined) {
-      pick(swatches[previewIndex]);
-    }
-  }, [previewIndex, swatches, pick]);
-
   const selectedHex = describe(selected).hex;
   const displayColor =
     previewIndex !== null && colors[previewIndex] ? colors[previewIndex] : toCss(selected);
@@ -361,7 +358,6 @@ export function HaloColorPicker({
           aria-label={label}
           onPointerMove={fisheye.onPointerMove}
           onPointerLeave={fisheye.onPointerLeave}
-          onPointerUp={onWheelPointerUp}
           onKeyDown={onWheelKeyDown}
         >
           {[...cells]
